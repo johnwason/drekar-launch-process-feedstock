@@ -1,5 +1,5 @@
 github:
-  user_or_org: wasontech
+  user_or_org: johnwason
 
 channels:
   targets:
@@ -14,3 +14,7 @@ provider:
 
 github_actions:
   store_build_artifacts: True
+
+conda_build:
+  pkg_format: '2'
+conda_build_tool: rattler-build

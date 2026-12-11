@@ -1,0 +1,53 @@
+schema_version: 1
+
+context:
+  name: drekar-launch-process
+  version: "0.1.4"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/johnwason/drekar-launch-process/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 24a5f2c02b6c74893254fec81ecbd89c8569894f49c13f77c697f83e4ebade69
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.9
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - drekar_launch_process
+      pip_check: true
+  # The upstream tests: wait_exit() and wait_exit_callback() return on SIGINT and SIGTERM
+  - files:
+      source:
+        - test/
+    requirements:
+      run:
+        - pytest
+    script:
+      - pytest test/ -v
+
+about:
+  homepage: https://github.com/johnwason/drekar-launch-process
+  repository: https://github.com/johnwason/drekar-launch-process
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Client library for drekar-launch
+
+extra:
+  recipe-maintainers:
+    - johnwason
